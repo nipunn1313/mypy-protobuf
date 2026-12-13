@@ -1,6 +1,6 @@
 # Requirements to run unit tests. Tests import from
 # generated code.
-protobuf==6.32.1
+protobuf==6.33.2
 pytest==8.4.2
 # packaging>=26.4 requires Python 3.10, which breaks mypy runs targeting 3.9
 packaging==26.3
