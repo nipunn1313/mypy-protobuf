@@ -2,6 +2,7 @@
 
 - Bump minimum protobuf to 6.32.1 to match the runtime version check in the generated `extensions_pb2.py` (#731)
 - Bump minimum Python to 3.9 (required by protobuf 6.32.1)
+- Keep the container type of repeated and map fields that use `casttype` (#665)
 
 ## 5.1.0
 

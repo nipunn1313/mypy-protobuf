@@ -89,6 +89,7 @@ testproto.reexport_pb2.SimpleProto3.map_message
 testproto.reexport_pb2.SimpleProto3.map_scalar
 testproto.reexport_pb2.SimpleProto3.outer_message
 testproto.reexport_pb2.SimpleProto3.outer_message_in_oneof
+testproto.reexport_pb2.SimpleProto3.user_ids
 testproto.test3_pb2.SimpleProto3.MapMessageEntry.value
 testproto.test3_pb2.SimpleProto3.OuterMessage3
 testproto.test3_pb2.SimpleProto3.a_repeated_string
@@ -98,6 +99,7 @@ testproto.test3_pb2.SimpleProto3.map_message
 testproto.test3_pb2.SimpleProto3.map_scalar
 testproto.test3_pb2.SimpleProto3.outer_message
 testproto.test3_pb2.SimpleProto3.outer_message_in_oneof
+testproto.test3_pb2.SimpleProto3.user_ids
 testproto.test_pb2.Simple1.a_inner
 testproto.test_pb2.Simple1.a_nested
 testproto.test_pb2.Simple1.a_repeated_string
@@ -109,6 +111,7 @@ testproto.test_pb2.Simple1.outer_message_in_oneof
 testproto.test_pb2.Simple1.rep_inner_enum
 testproto.test_pb2.Simple1.rep_inner_message
 testproto.test_pb2.Simple1.empty
+testproto.test_pb2.Simple1.user_ids
 testproto.edition2024_pb2.Editions2024Test.message_field
 testproto.edition2024implicitfieldpresence_pb2.Editions2024ImplicitFieldPresenceTest.message_field
 testproto.edition2023proto3converted_pb2.Edition2023Proto3ConvertedTest.message_field
