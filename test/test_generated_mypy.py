@@ -26,7 +26,7 @@ import pytest
 import testproto.test_pb2 as test_pb2
 from google.protobuf.descriptor import FieldDescriptor
 from google.protobuf.internal import api_implementation
-from google.protobuf.internal.containers import ScalarMap
+from google.protobuf.internal.containers import RepeatedScalarFieldContainer, ScalarMap
 from google.protobuf.message import Message
 from testproto.Capitalized.Capitalized_pb2 import Upper, lower, lower2
 from testproto.reexport_pb2 import FOO3 as ReexportedFOO3
@@ -519,6 +519,18 @@ def test_casttype() -> None:
     s2.email = Email("abcd@gmail.com")
     assert s2.email == "abcd@gmail.com"
     s2.email_by_uid[UserId(33)] = Email("abcd@gmail.com")
+
+
+def test_casttype_repeated() -> None:
+    s = Simple1(user_ids=[UserId(33)])
+    assert_type(s.user_ids, RepeatedScalarFieldContainer[UserId])
+    s.user_ids.append(UserId(34))
+    assert s.user_ids == [33, 34]
+
+    s2 = SimpleProto3(user_ids=[UserId(33)])
+    assert_type(s2.user_ids, RepeatedScalarFieldContainer[UserId])
+    s2.user_ids.append(UserId(34))
+    assert s2.user_ids == [33, 34]
 
 
 def test_reserved_keywords() -> None:

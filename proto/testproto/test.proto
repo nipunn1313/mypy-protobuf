@@ -83,6 +83,8 @@ message Simple1 {
   optional .google.protobuf.Empty empty = 27;
   optional string sys = 28;
 
+  repeated uint32 user_ids = 29 [(mypy_protobuf.casttype)="test/test_generated_mypy.UserId"];
+
   extensions 1000 to max;
 }
 

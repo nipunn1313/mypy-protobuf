@@ -63,4 +63,5 @@ message SimpleProto3 {
     (mypy_protobuf.options).keytype="test/test_generated_mypy.UserId",
     (mypy_protobuf.options).valuetype="test/test_generated_mypy.Email"
   ];
+  repeated uint32 user_ids = 22 [(mypy_protobuf.options).casttype="test/test_generated_mypy.UserId"];
 }

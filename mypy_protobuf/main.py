@@ -1307,8 +1307,6 @@ class PkgWriter(object):
         if oldstyle_casttype:
             print(f"Warning: Field {field.name}: (mypy_protobuf.casttype) is deprecated. Prefer (mypy_protobuf.options).casttype", file=sys.stderr)
         casttype = field.options.Extensions[extensions_pb2.options].casttype or oldstyle_casttype
-        if casttype:
-            return self._import_casttype(casttype)
 
         mapping: Dict[d.FieldDescriptorProto.Type.V, Callable[[], str]] = {
             d.FieldDescriptorProto.TYPE_DOUBLE: lambda: self._builtin("float"),
@@ -1332,7 +1330,8 @@ class PkgWriter(object):
         }
 
         assert field.type in mapping, "Unrecognized type: " + repr(field.type)
-        field_type = mapping[field.type]()
+        # casttype replaces the element type. Repeated fields still need their container
+        field_type = self._import_casttype(casttype) if casttype else mapping[field.type]()
 
         # For non-repeated fields, we're done!
         if field.label != d.FieldDescriptorProto.LABEL_REPEATED:
