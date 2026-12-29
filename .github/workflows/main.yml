@@ -56,7 +56,24 @@ jobs:
         run: |
           ./run_test.sh
 
-
+  third_party:
+    name: Third-party projects
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: '**/*requirements.txt'
+      - name: Install dependencies
+        run: |
+          uv venv -p 3.12.12
+          uv pip install -p .venv -e .
+          uv pip install -p .venv -r test_requirements.txt -r mypy_requirements.txt
+      - name: Run third-party project tests
+        run: |
+          PATH="$PWD/.venv/bin:$PATH" PYTHON="$PWD/.venv/bin/python" MYPY="$PWD/.venv/bin/mypy" ./third_party_test.sh
 
   pyright:
     name: Pyright - ${{ matrix.python-version }}

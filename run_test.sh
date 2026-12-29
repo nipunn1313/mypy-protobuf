@@ -227,6 +227,13 @@ MYPY_PROTOBUF_VENV=venv_$PY_VER_MYPY_PROTOBUF
             ! -path "third_party/googleapis/google/cloud/compute/v1beta/compute.proto" \
             ! -path "third_party/googleapis/google/cloud/compute/v1small/compute_small.proto" \
             -print0 | xargs -0 "$PROTOC" --proto_path=third_party/client_model --proto_path=third_party/cel-spec/proto --proto_path=third_party/opentelemetry-proto --proto_path=third_party/googleapis --proto_path=third_party/protoc-gen-validate --proto_path=third_party/envoy/api --proto_path=third_party/xds --mypy_out=third_party/out/generated_envoy --mypy_grpc_out=third_party/out/generated_envoy --python_out=third_party/out/generated_envoy
+
+        # Simple standalone third-party projects (grpc/grpc-proto, Weaviate,
+        # OpenTelemetry Proto). Each is cloned at a pinned revision,
+        # regenerated, checked with mypy --strict, and exercised through a
+        # small consumer snippet. See the header of third_party_test.sh.
+        FIRST_UNIT_TESTS_VER="${PY_VER_UNIT_TESTS%% *}"
+        PROTOC="$PWD/$PROTOC" MYPY="$PWD/$MYPY_VENV/bin/mypy" MYPY_EXTRA_ARGS="--python-executable=$PWD/venv_$FIRST_UNIT_TESTS_VER/bin/python" ./third_party_test.sh
     fi
 )
 

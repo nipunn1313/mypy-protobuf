@@ -472,7 +472,26 @@ mypy --target-version=2.7 {files}
 
 ## 3rd Party Tests
 
-3rd Party proto files can be added in `run_tests.sh`, they should be cloned in, generated, type checked, then cleaned up.
+Real-world open source projects are regenerated and type checked in CI.
+
+Simple projects live in `third_party_test.sh`. Each project is cloned at a pinned revision, generated with a single protoc invocation (no post-processing), checked with `mypy --strict`, and exercised through a small consumer snippet (plus a negative snippet that must be rejected). Currently covered:
+
+- `grpc/grpc-proto`: all protos under `grpc/` except `service_config/service_config.proto`, which imports `google/rpc/code.proto` from googleapis.
+- `weaviate/weaviate`: `cluster/proto/api/message.proto` (the `ClusterService` raft RPC API).
+- `open-telemetry/opentelemetry-proto`: all protos under `opentelemetry/`.
+
+Run them standalone with:
+
+```
+pip3 install -e . -r test_requirements.txt -r mypy_requirements.txt
+./third_party_test.sh
+```
+
+Set `THIRD_PARTY_PROJECTS` to a space-separated subset to run fewer projects, and `KEEP_THIRD_PARTY=1` to keep the clones and generated stubs under `third_party_projects/` for inspection. `run_test.sh` also runs this script when `TEST_THIRD_PARTY=1`, and CI runs it in the dedicated `third_party` job.
+
+Larger proto sets (protobuf well-known types, googleapis, Envoy, xds, protoc-gen-validate, CEL, Prometheus client_model) are cloned, generated, type checked, then cleaned up by the `TEST_THIRD_PARTY=1` block in `run_test.sh`.
+
+To add a project to `third_party_test.sh`: pin a full commit SHA, keep generation to a single protoc invocation whose imports are satisfied by that repo plus the protobuf well-known types, document any excluded files and why, and add positive and negative consumer snippets. Projects needing extra option protos from other repos (for example etcd, which needs googleapis annotations and grpc-gateway options) do not fit this simple setup yet.
 
 ## Contributing
 

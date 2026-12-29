@@ -2,6 +2,7 @@
 
 - Bump minimum protobuf to 6.32.1 to match the runtime version check in the generated `extensions_pb2.py` (#731)
 - Bump minimum Python to 3.9 (required by protobuf 6.32.1)
+- Test against real-world third-party projects (grpc/grpc-proto, Weaviate, OpenTelemetry Proto) regenerated and type checked in CI via `third_party_test.sh` (#711)
 
 ## 5.1.0
 
